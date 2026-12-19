@@ -8,8 +8,7 @@ services:
       - MONGO_INITDB_ROOT_USERNAME=mongo
       - MONGO_INITDB_ROOT_PASSWORD=mongo
     volumes:
-      - './storage/mongodb_data:/bitnami/mongodb'
-
+      - './storage/mongodb_data:/data/db'
   api:
     build: ./backend
     ports:
