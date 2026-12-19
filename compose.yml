@@ -4,11 +4,21 @@ services:
     ports:
       - "27017:27017"
     environment:
-      - MONGODB_DATABASE=odraw
+      - MONGO_INITDB_DATABASE=odraw
+      - MONGO_INITDB_ROOT_USERNAME=mongo
+      - MONGO_INITDB_ROOT_PASSWORD=mongo
     volumes:
       - './storage/mongodb_data:/bitnami/mongodb'
 
-
+  api:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=mongodb://mongo:mongo@mongodb:27017
+      - DATABASE_NAME=odraw
+    depends_on:
+      - mongodb
 volumes:
   mongodb_data:
     driver: local
