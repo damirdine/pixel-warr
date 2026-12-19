@@ -17,6 +17,7 @@ services:
     environment:
       - DATABASE_URL=mongodb://mongo:mongo@mongodb:27017
       - DATABASE_NAME=odraw
+      - ALLOWED_ORIGIN=*
     depends_on:
       - mongodb
 volumes:
